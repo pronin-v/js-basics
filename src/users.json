@@ -1,0 +1,44 @@
+[
+  {
+    "id": "3",
+    "name": "J",
+    "age": 39,
+    "isAdmin": false
+  },
+  {
+    "id": "1",
+    "name": "Di",
+    "age": 3,
+    "isAdmin": true
+  },
+  {
+    "id": "23",
+    "name": "Jason",
+    "age": 19,
+    "isAdmin": false
+  },
+  {
+    "id": "11",
+    "name": "Denis",
+    "age": 38,
+    "isAdmin": true
+  },
+  {
+    "id": "234",
+    "name": "Daniel",
+    "age": 67,
+    "isAdmin": false
+  },
+  {
+    "id": "88",
+    "name": "Eric",
+    "age": 55,
+    "isAdmin": true
+  },
+  {
+    "id": "99",
+    "name": "Elis",
+    "age": 8,
+    "isAdmin": true
+  }
+]

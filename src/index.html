@@ -1,0 +1,18 @@
+<pre id="display"></pre>
+
+<script>
+  import("./module.js")
+    .then(module => {
+      console.log(module);
+
+      module.creds.user = "Hello";
+      module.creds.pass = "GOD";
+
+      let display = document.querySelector("#display");
+      display.textContent = JSON.stringify(module);
+    })
+    .catch(err => {
+      console.log(err.name, err.message);
+    });
+
+</script>
