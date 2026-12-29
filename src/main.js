@@ -1,11 +1,38 @@
-class MyArray extends Array {
-  static get [Symbol.species]() {
-    return Array;
+let FriendlyMixin = {
+  hi(name) {
+    let msg = `Hello sir ${name}!`;
+    msg += `\nmy name is ${this.name}, and`;
+    msg += `\nit is very nice to meet you!`;
+    console.log(msg);
   }
 }
 
-let arr = new MyArray();
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+}
 
-arr.push(23);
+// Composition
+Object.assign(Person.prototype, FriendlyMixin);
 
-console.log(arr.map(el => `++${el}++`));
+let garry = new Person("Garray");
+garry.hi("Vallery");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

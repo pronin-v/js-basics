@@ -1138,18 +1138,27 @@ on class constructor object.
 **Q167.** Compare protected (`_prop` convention with getters/setters) vs. truly private (`#prop`) class fields and methods. Can `#prop` be accessed via `this['#prop']` or by subclasses?
 **Answer:**
 Privatr props can not be accessed via square brackets. protected 
-(conventional properties) allows to use them in subckasses and control 
+(conventional properties) allows to use them in subclasses and control 
 usage with verification using accessors. Also private props are almost not 
 used in prod code in compliment of TS `private` and `protected`.
 
 **Q168.** How can you extend built-in classes like `Array` (`class PowerArray extends Array`), and what does `static get [Symbol.species]()` control?
 **Answer:**
+Classes can be extended by using `extend` keyword. `[Symbol.species]()` is
+a static getter that provide a constructor that may be looked up by derived 
+class instance when it shoud return a copy of an object but dont wont to 
+create same type as itself and provides super class constructor instead.
+DEVELOPERS LOOK HOW TO DEPRICATE `[Symobl.species]()` GETTER.
 
 **Q169.** How does the `instanceof` operator work (`obj instanceof Class`), and how can `static [Symbol.hasInstance](obj)` customize its behavior?
 **Answer:**
+It checks wheter `obj` is an instance of a `Class` or not, and returns `bool`
+as a result. `static [Symbol.hasInstance](obj)` is looked up on the `Class`
+and if it implemented then used to perform a check.
 
 **Q170.** What happens to `obj instanceof Class` if `Class.prototype` is replaced after `obj` was instantiated?
 **Answer:**
+If no `[Symbol.hasInstanceOf]` implemented, then `false` will be returned.
 
 **Q171.** Explain the **Mixin** pattern in JavaScript (e.g., `Object.assign(User.prototype, sayHiMixin)`). Why does JS use mixins instead of multiple class inheritance?
 **Answer:**

@@ -1859,12 +1859,19 @@ Such operators have precedence as normal assignment, so they run after most othe
 
 ### Mixins
 
-- *Mixin* - is a class containing methods that can be used by another 
+- *Mixin* - is a object containing methods that can be used by another 
   classes without a need to enherit from it.
-- *Mixin* provides methods that implement a certain behavior, that is 
-  used by another classes but not itself.
+- Example:
+```JS
+let LoggerMixin = { log(e) {...} };
+class User {};
+Object.assign(User.prototype, LoggerMixin);
+let user = new User();
+user.log(event);
+```
 - Can become a point of conflict if they accidentally owerwrite existing
   class methods.
+- Mixin provide composition over inheritence.
 
 ## OOP
 
