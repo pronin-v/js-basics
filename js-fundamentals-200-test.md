@@ -1162,54 +1162,103 @@ If no `[Symbol.hasInstanceOf]` implemented, then `false` will be returned.
 
 **Q171.** Explain the **Mixin** pattern in JavaScript (e.g., `Object.assign(User.prototype, sayHiMixin)`). Why does JS use mixins instead of multiple class inheritance?
 **Answer:**
+Mixins are used for composition as in js object can not inherit from the multiple classes.
 
 **Q172.** How does `try..catch` work, and can `try..catch` catch syntax errors (parse-time errors) or asynchronous errors inside a `setTimeout` callback?
 **Answer:**
+There is `try` block with code and if error accours in that block then script jumps to catch block
+providing error object as an argument so error could be handled there.
+Only run-time errors are handled by `try..catch` as parse-time errors are unrecoverable.
+Async errors can not be caught as async code runs after main script is finished, means that 
+`try..catch` construction is already passed.
 
 **Q173.** List the three standard properties of an `Error` object (`name`, `message`, `stack`), and explain what `try { ... } catch { ... }` (optional catch binding) does.
 **Answer:**
+`name` representing a type of error, `message` - error message string for user created errors,
+`stack` is a property for a stack trace.
+`try..catch` construct allows to run code in safe environment so if error will be thrown by that
+code it then handled by the catch block without terminating the whole script.
 
 **Q174.** Explain the **Rethrowing** technique in `catch (err)`: why should a `catch` block rethrow errors it doesn't know how to handle?
 **Answer:**
+Rethrowing refers to way when we rethrow preveously caught error, in case we don't know how to
+properly hanle it.
+Rethrow an unknown error is considered a good parctice as it prevents silent fails which keeps 
+script executing in potentially wrong way.
 
 **Q175.** When does the `finally` block execute in `try..catch..finally`, including when `try` or `catch` contains a `return` statement or throws an error?
 **Answer:**
+The `finally block` executes after all other blocks of the construct. Even if `try` or `catch` returns,
+the `finally` block executes then return happens. In case of rethrowing it will be executed and then script will be terminated by the thrown error.
 
 **Q176.** How do you create a custom error class (`class ValidationError extends Error`), and why is setting `this.name = this.constructor.name` important?
 **Answer:**
+In js custom classes can be created by `extend` keyword. `this.name = this.constructor.name` is 
+important as it is used for conditional error processing.
 
 **Q177.** What is the **Wrapping Exceptions** pattern (`ReadError` wrapping low-level `SyntaxError`/`ValidationError` via `this.cause`), and why is it useful in layered architectures?
 **Answer:**
+It allows to unify simillar low-level errors to more abstract high-level error, and then be handled out
+side the function.
 
-**Q178.** What is a `Promise`, what are its three possible states (`pending`, `fulfilled`, `rejected`), and why is state settlement irreversible?
+**Q178.** What is a `Promise`, what are its three possible states, and why is state settlement irreversible?
 **Answer:**
+Promise object represents an eventual completion (or rejection) of an asyncronous operation and its
+resulting value.
+Thre possible states of a promise are: pending, fulfiled, rejected.
+The state settlement is irreversible as once promice settles it's triggers registred consumer method to
+be pushed to "microtask queue" for futer execution. 
 
 **Q179.** When does the executor function `new Promise((resolve, reject) => ...)` run (synchronously or asynchronously?), and what happens if `resolve` or `reject` is called multiple times?
 **Answer:**
+Executor runs asyncronously and when it calls it's `resolve` or `reject` functions multiple times
+only first has affect and rest are ignored.
 
 **Q180.** Compare `.then(f1, f2)` vs `.then(f1).catch(f2)`: how do they differ when `f1` throws an error or returns a rejected promise?
 **Answer:**
+In `.then(f1, f2)`: `f1` - resolved handler, `f2` - rejected handler.
+`.then(f1).catch(f2)`: `f1` and `f2` plays same role as abowe, but now `f2` will run on
+throw in `f1`.
 
 **Q181.** How does Promise chaining work when a `.then` handler returns: (a) a primitive value, (b) another Promise, or (c) a custom "thenable" object?
 **Answer:**
+In first, the promise will be created and immideately fullfiled. Second returns promise explicitly.
+Third, will return thenable which can be used for chaninig.
 
 **Q182.** Explain `.finally(fn)` on a Promise: does `fn` receive arguments, what happens to the resolved value/rejection reason normally, and what happens if `fn` throws or returns a rejected promise?
 **Answer:**
+`.finally` does the same as `finally` in `try..catch..finally`, it runs no matter the result
+of `then` and `catch` methods. Finally argument `fn` does not takes any params, as it shoud not depend
+on any produced values.
 
 **Q183.** What happens if a Promise rejects without any `.catch` handler attached? Name the browser `window` event and Node.js `process` event triggered.
 **Answer:**
+If promese rejects without any `.catch` then so called "unhendled" rejection is heppens. Unhandled
+rejections can be processed by browser's `window.addEventListener("unhandledrejection", fn);` and in
+node `process.on("unhandledRejection", fn);`.
 
 **Q184.** Compare `Promise.all(promises)` and `Promise.allSettled(promises)` in terms of short-circuiting behavior and the exact shape of their resolved arrays.
 **Answer:**
+`.all` does short-circuit on first rejected promise.
+Resolved arrays for each one has a next shpae:
+`.all` - `[v1:any, v2:any, ...]`.
+`.allSettled` - `[{ state: "fullfiled/rejectd", value/reason: any/error }, ...]`.
 
 **Q185.** Compare `Promise.race(promises)` and `Promise.any(promises)`, including what happens when all input promises reject in `Promise.any` (`AggregateError`).
 **Answer:**
+`.race` resolves first settled, no matter fulfilled or rejected,
+and `.any` resolves to `AggrigateError` with `.errors` param holding rejections results.
 
 **Q186.** What do `Promise.all([])`, `Promise.allSettled([])`, `Promise.race([])`, and `Promise.any([])` return when given an empty iterable?
 **Answer:**
+`all`: `[]`.
+`allSettled`: `[]`.
+`race`: hangs forever (terminated by engine).
+`any`: `AggregateError` with `[errors]:[]`.
 
 **Q187.** Why does `Promise.resolve(p)` return the exact same promise reference when `p` is already a `Promise` instance?
 **Answer:**
+`Promies.resolve` 
 
 **Q188.** What is **Promisification**, and why can a promisified callback function only produce a single result (not multiple calls over time)?
 **Answer:**
