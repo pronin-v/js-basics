@@ -1258,43 +1258,87 @@ and `.any` resolves to `AggrigateError` with `.errors` param holding rejections 
 
 **Q187.** Why does `Promise.resolve(p)` return the exact same promise reference when `p` is already a `Promise` instance?
 **Answer:**
-`Promies.resolve` 
+`Promies.resolve` is used to provide seamleas way to get a promise no matter the input were
+`promise`, `thenable` or normal value. So for `p` it returns p itself as it is already a `promise`.
 
 **Q188.** What is **Promisification**, and why can a promisified callback function only produce a single result (not multiple calls over time)?
 **Answer:**
+Is a process of unwrapping of a callback-based function to promise that represents the resulut
+of execution of a callback agains internal async operation results. Only single result can be 
+provided as Promises allowed to be resolved only once, so all future calls of `resolve/reject` are 
+ignored.
 
 **Q189.** Explain the **Microtask Queue** (`PromiseJobs`): when do `.then/.catch/.finally` handlers execute relative to synchronous code and macrotasks like `setTimeout(..., 0)`?
 **Answer:**
+`.then/.catch/.finally` are being added to `microtask-queue` when the Promise reolves. The
+ `microtask-queue` executed after stack of execution contexts (call-stack) is empty. While
+ `macrotask-queue` waits for  `microtask-queue` to be empty.
 
 **Q190.** What does the `async` keyword guarantee about a function's return value, whether it returns a primitive, a promise, or throws synchronously?
 **Answer:**
+It states that function returns promise.
 
 **Q191.** Explain how `await` suspends function execution without blocking the main JS thread, and what `await` does when given a non-promise value or a custom thenable.
 **Answer:**
+It wraps all code below to  `microtask-queue` and wraps wiaits until its right argument will be settled
+then returns the value or throw and error depending on `resolved/rejected` state of settled argument.
+If non-promise value is provided to await it wrapped to immidiatly resolved promise, in case with
+`thenable`: `then` is called with auto-provided `onFulfilled, onRejected` methods.
 
 **Q192.** How do you handle errors in `async/await` functions (`try..catch` inside vs `.catch()` on the returned promise), and what is the difference between `return await p` and `return p` inside a `try` block?
 **Answer:**
+`async/await` errors hendled with `try..catch` construct. `return await p` returns resolved value,
+while `return p` returns promise, so in second scenario rejceciton wil not be caught
+as promise will be settled after `try..catch` is already left.
 
 **Q193.** Why is `await` inside a `for..of` loop sequential, and how do you execute multiple async operations concurrently using `Promise.all` with `async/await`?
 **Answer:**
+`await` is sequential inside a `for..of` as it pauses the main script execution untill promise is not
+settled, so we have sitation where each of promises shoud wait until previous resolved to be created 
+and runned. On the other hand `Promise.all` allows to create array of promises and the run them all
+concurently, so each one dont have to wait any other to be created and processed.
 
 **Q194.** What happens if you pass an `async` callback to `arr.forEach(async (item) => { ... })`? Why doesn't `forEach` wait for the promises?
 **Answer:**
+`async` functions returns promise and, as it's not `await`ed then loop don't pauses.
+`async` functions pause execution only when called with `await`.
 
 **Q195.** In what environments is top-level `await` allowed, and what happens if you use top-level `await` in a classic non-module `<script>` tag?
 **Answer:**
+`await` is allowed only in `async` and modules, or `SyntaxError` thrown.
 
 **Q196.** Explain Generator functions (`function* gen()`): what does calling `gen()` return, and how does `generator.next(arg)` exchange values both ways with `yield`?
 **Answer:**
+Generator functions prowide convinient way to create iterators.
+Example: ```JS
+  {
+    *[Symbol.iterator]() {
+      // Use yield here
+    }
+  }
+```
+Generator functions return generator object which has `next` method which returns
+`{ value:any, done:boolean }` object on each run.
+`generator.next(arg)` passes arg to the next `yeald` so it could be used to produce future results.
 
 **Q197.** Are generators iterable? What happens to the final `return value` of a generator when iterated with `for..of` or `[...gen()]`?
 **Answer:**
+Yes, generators are iterable and final return value is ignored by `for..of` and spread.
 
 **Q198.** What is generator composition (`yield* otherGen()`), and how do `generator.throw(err)` and `generator.return(val)` control a paused generator from outside?
 **Answer:**
+`yield* otherGen` allows to delegate to execution to `otherGen`. `throw` used to pass error from 
+the outside code back to generator to be handled with `try..catch`. `return` finishes generator
+at current suspended position.
 
 **Q199.** Compare synchronous iterators (`Symbol.iterator`) and asynchronous iterators (`Symbol.asyncIterator`), and explain how `for await (let item of asyncIterable)` works.
 **Answer:**
+`Symbol.iterator` vs `Symbol.asyncIterator`, second allows `async` iterators while first do not.
+`for await (let item of asyncIterable)` allows to loop over `async` iterators.
+
 
 **Q200.** Explain Async Generators (`async function* gen()`): how do `await` and `yield` combine inside them, and what does `asyncGen.next()` return?
 **Answer:**
+`async function* gen()` creates async generator that returns promise on `asyncGen.next()` call,
+and can use await in combination with `yield`, as `yield await fetch(...`.
+
